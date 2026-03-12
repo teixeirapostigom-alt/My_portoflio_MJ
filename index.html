@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio | Maria Julia Teixeira Postigo</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:#000;
+display:flex;
+justify-content:space-between;
+padding:15px 10%;
+z-index:1000;
+}
+
+nav h2{
+color:#ff2a2a;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav li{
+cursor:pointer;
+}
+
+nav li:hover{
+color:#ff2a2a;
+}
+
+/* HERO */
+
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+header h1{
+font-size:55px;
+color:#ff2a2a;
+}
+
+header p{
+font-size:20px;
+margin-top:10px;
+opacity:0.8;
+}
+
+/* SECTIONS */
+
+section{
+padding:100px 10%;
+}
+
+.titulo{
+font-size:40px;
+text-align:center;
+margin-bottom:40px;
+color:#ff2a2a;
+}
+
+/* ABOUT */
+
+.sobre{
+max-width:900px;
+margin:auto;
+text-align:center;
+font-size:18px;
+line-height:1.7;
+opacity:0.9;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+/* CARDS */
+
+.card{
+background:#1b1b1b;
+border-radius:10px;
+overflow:hidden;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.card img{
+width:100%;
+height:260px;
+object-fit:cover;
+display:block;
+}
+
+.grande img{
+height:auto;
+max-width:900px;
+margin:auto;
+display:block;
+}
+
+.card button{
+width:100%;
+padding:10px;
+border:none;
+background:#ff2a2a;
+color:white;
+cursor:pointer;
+}
+
+.card button:hover{
+background:#ff0000;
+}
+
+.desc{
+display:none;
+padding:10px;
+font-size:14px;
+}
+
+/* VIDEOS */
+
+.video-container{
+position:relative;
+width:100%;
+padding-bottom:56.25%;
+}
+
+.video-container iframe{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+border:none;
+border-radius:10px;
+}
+
+/* SOFTWARES */
+
+.softwares{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:40px;
+margin-top:30px;
+}
+
+.softwares img{
+width:80px;
+transition:0.3s;
+}
+
+.softwares img:hover{
+transform:scale(1.2);
+}
+
+/* FOOTER */
+
+footer{
+background:#000;
+text-align:center;
+padding:30px;
+margin-top:60px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>MJ</h2>
+
+<ul>
+<li onclick="scrollToSection('about')">About</li>
+<li onclick="scrollToSection('designs')">Designs</li>
+<li onclick="scrollToSection('videos')">Videos</li>
+<li onclick="scrollToSection('softwares')">Software</li>
+</ul>
+
+</nav>
+
+<header>
+
+<h1>Maria Julia Teixeira Postigo</h1>
+
+<p>Designer | Motion Design | Visual Creator</p>
+
+</header>
+
+<section id="about">
+
+<h2 class="titulo">Introduction</h2>
+
+<p class="sobre">
+
+Hello, my name is Maria Julia Teixeira Postigo.
+
+I am passionate about visual design, digital artwork creation and video editing.  
+I work with visual identity, image editing and motion design.
+
+In this portfolio you can explore some of my creative projects.
+
+</p>
+
+</section>
+
+<section id="designs">
+
+<h2 class="titulo">My Designs</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://i.ibb.co/wFw7cG4p/Logo-moderno-em-vermelho-e-preto-no-bg-2.png">
+<button onclick="toggle(this)">Details</button>
+<div class="desc">
+Logo created using a minimalist concept. Minimalism increases brand visibility.
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.ibb.co/BKLqCxLX/shopping-3.png">
+<button onclick="toggle(this)">Details</button>
+<div class="desc">
+Graphic composition project focused on visual communication.
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.ibb.co/zV4njxfh/imagem-melhorada-2x-1-1-2.jpg">
+<button onclick="toggle(this)">Details</button>
+<div class="desc">
+Design project developed for a campaign involving Cafu in partnership with Bracol.
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.ibb.co/RG5tb5D3/Botas-t-ticas-em-trilha-rochosa-1-1.png">
+<button onclick="toggle(this)">Details</button>
+<div class="desc">
+Artwork focused on realism and advertising composition.
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="titulo">Social Project</h2>
+
+<div class="card grande">
+
+<img src="https://i.ibb.co/q3r5TXCf/Trabalho-heroico-em-guas-devastadoras-3-1.png">
+
+<button onclick="toggle(this)">Details</button>
+
+<div class="desc">
+
+Artwork created for a campaign related to the floods in Minas Gerais (Brazil).  
+The goal was to communicate the seriousness of the tragedy and encourage solidarity with the victims.
+
+</div>
+
+</div>
+
+</section>
+
+<section id="videos">
+
+<h2 class="titulo">Produced Videos</h2>
+
+<h3 style="text-align:center;margin-top:30px">
+NOTE: Click to watch the videos on YouTube.
+</h3>
+
+<div class="grid">
+
+<div class="video-container">
+<iframe src="https://www.youtube.com/embed/1z1zT91Q0nM"></iframe>
+</div>
+
+<div class="video-container">
+<iframe src="https://www.youtube.com/embed/bBkmsVvnvjM"></iframe>
+</div>
+
+<div class="video-container">
+<iframe src="https://www.youtube.com/embed/_8gKmwlFKsM"></iframe>
+</div>
+
+</div>
+
+</section>
+
+<section id="softwares">
+
+<h2 class="titulo">Software I Use</h2>
+
+<h3 style="text-align:center;margin-top:30px">Design</h3>
+
+<div class="softwares">
+
+<img src="https://www.vhv.rs/dpng/d/450-4505454_photopea-logo-png-transparent-png.png">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/3840px-Adobe_Photoshop_CC_icon.svg.png">
+
+</div>
+
+<h3 style="text-align:center;margin-top:40px">Editing & Motion</h3>
+
+<div class="softwares">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Adobe_After_Effects_CC_icon.svg/3840px-Adobe_After_Effects_CC_icon.svg.png">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv1UWz7b9N0-d8ePRVXwQ8Fj7mmjcLbhswHQ&s">
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 — Portfolio of Maria Julia Teixeira Postigo
+
+</footer>
+
+<script>
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function toggle(btn){
+let desc = btn.nextElementSibling;
+desc.style.display = desc.style.display === "block" ? "none" : "block";
+}
+
+</script>
+
+</body>
+</html>
