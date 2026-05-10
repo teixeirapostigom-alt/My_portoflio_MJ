@@ -7,18 +7,33 @@
 
 <title>Portfolio | Maria Julia Teixeira Postigo</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
 }
 
 body{
-background:#0f0f0f;
+background:#050505;
 color:white;
+overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#ff2a2a;
+border-radius:20px;
 }
 
 /* NAVBAR */
@@ -26,16 +41,23 @@ color:white;
 nav{
 position:fixed;
 top:0;
+left:0;
 width:100%;
-background:#000;
+padding:20px 8%;
 display:flex;
 justify-content:space-between;
-padding:15px 10%;
-z-index:1000;
+align-items:center;
+backdrop-filter:blur(10px);
+background:rgba(0,0,0,0.4);
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,0.08);
 }
 
-nav h2{
+.logo{
+font-size:28px;
+font-weight:700;
 color:#ff2a2a;
+letter-spacing:3px;
 }
 
 nav ul{
@@ -44,12 +66,15 @@ list-style:none;
 gap:30px;
 }
 
-nav li{
+nav ul li{
 cursor:pointer;
+transition:0.3s;
+font-size:15px;
 }
 
-nav li:hover{
+nav ul li:hover{
 color:#ff2a2a;
+transform:translateY(-2px);
 }
 
 /* HERO */
@@ -57,117 +82,190 @@ color:#ff2a2a;
 header{
 height:100vh;
 display:flex;
-flex-direction:column;
 justify-content:center;
 align-items:center;
 text-align:center;
+padding:0 10%;
+position:relative;
+overflow:hidden;
 }
 
-header h1{
-font-size:55px;
+.bg{
+position:absolute;
+width:700px;
+height:700px;
+background:#ff2a2a;
+filter:blur(180px);
+opacity:0.15;
+border-radius:50%;
+animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-30px);}
+100%{transform:translateY(0px);}
+}
+
+.hero{
+position:relative;
+z-index:2;
+animation:fade 1.5s ease;
+}
+
+.hero h1{
+font-size:70px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero span{
 color:#ff2a2a;
 }
 
-header p{
-font-size:20px;
-margin-top:10px;
+.hero p{
+font-size:18px;
 opacity:0.8;
+max-width:700px;
+margin:auto;
+line-height:1.8;
 }
 
-/* SECTIONS */
+.btns{
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 30px;
+border-radius:50px;
+border:none;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.red{
+background:#ff2a2a;
+color:white;
+}
+
+.red:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 30px rgba(255,42,42,0.4);
+}
+
+.dark{
+background:#111;
+color:white;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.dark:hover{
+background:#1a1a1a;
+}
+
+/* SECTION */
 
 section{
-padding:100px 10%;
+padding:120px 10%;
 }
 
-.titulo{
-font-size:40px;
+.title{
+font-size:45px;
+margin-bottom:60px;
 text-align:center;
-margin-bottom:40px;
 color:#ff2a2a;
 }
 
 /* ABOUT */
 
-.sobre{
-max-width:900px;
+.about{
+max-width:1000px;
 margin:auto;
 text-align:center;
 font-size:18px;
-line-height:1.7;
-opacity:0.9;
+line-height:2;
+opacity:0.85;
 }
 
 /* GRID */
 
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:25px;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:35px;
 }
 
-/* CARDS */
+/* CARD */
 
 .card{
-background:#1b1b1b;
-border-radius:10px;
+background:linear-gradient(180deg,#141414,#0a0a0a);
+border-radius:25px;
 overflow:hidden;
-transition:0.3s;
+position:relative;
+transition:0.5s;
+border:1px solid rgba(255,255,255,0.06);
 }
 
 .card:hover{
-transform:scale(1.03);
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(0,0,0,0.5);
 }
 
 .card img{
 width:100%;
 height:260px;
 object-fit:cover;
-display:block;
+transition:0.5s;
 }
 
-.grande img{
-height:auto;
-max-width:900px;
-margin:auto;
-display:block;
+.card:hover img{
+transform:scale(1.05);
 }
 
-.card button{
-width:100%;
-padding:10px;
-border:none;
-background:#ff2a2a;
-color:white;
-cursor:pointer;
+.content{
+padding:25px;
 }
 
-.card button:hover{
-background:#ff0000;
+.content h3{
+margin-bottom:10px;
+font-size:22px;
 }
 
-.desc{
-display:none;
-padding:10px;
+.content p{
+opacity:0.75;
+line-height:1.7;
 font-size:14px;
 }
 
-/* VIDEOS */
+/* VIDEO */
 
-.video-container{
+.video-wrapper{
 position:relative;
 width:100%;
-padding-bottom:56.25%;
+padding-bottom:177%;
+overflow:hidden;
+border-radius:25px;
+background:#111;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.5s;
 }
 
-.video-container iframe{
+.video-wrapper:hover{
+transform:scale(1.02);
+}
+
+.video-wrapper iframe{
 position:absolute;
 top:0;
 left:0;
 width:100%;
 height:100%;
 border:none;
-border-radius:10px;
 }
 
 /* SOFTWARES */
@@ -176,128 +274,250 @@ border-radius:10px;
 display:flex;
 justify-content:center;
 flex-wrap:wrap;
-gap:40px;
-margin-top:30px;
+gap:50px;
+margin-top:60px;
 }
 
 .softwares img{
-width:80px;
-transition:0.3s;
+width:90px;
+transition:0.4s;
+filter:drop-shadow(0 0 20px rgba(255,255,255,0.1));
 }
 
 .softwares img:hover{
-transform:scale(1.2);
+transform:translateY(-10px) scale(1.1);
 }
 
 /* FOOTER */
 
 footer{
-background:#000;
+padding:40px;
 text-align:center;
-padding:30px;
-margin-top:60px;
+background:#000;
+border-top:1px solid rgba(255,255,255,0.08);
+opacity:0.7;
+}
+
+/* ANIMATIONS */
+
+.fade{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.title{
+font-size:35px;
+}
+
+nav{
+padding:20px;
+}
+
+nav ul{
+gap:15px;
+font-size:13px;
+}
+
 }
 
 </style>
-
 </head>
 
 <body>
 
+<!-- NAV -->
+
 <nav>
 
-<h2>MJ</h2>
+<div class="logo">MJ</div>
 
 <ul>
-<li onclick="scrollToSection('about')">About</li>
-<li onclick="scrollToSection('designs')">Designs</li>
-<li onclick="scrollToSection('videos')">Videos</li>
-<li onclick="scrollToSection('softwares')">Software</li>
+<li onclick="go('about')">About</li>
+<li onclick="go('designs')">Designs</li>
+<li onclick="go('videos')">Videos</li>
+<li onclick="go('softwares')">Software</li>
 </ul>
 
 </nav>
 
+<!-- HERO -->
+
 <header>
 
-<h1>Maria Julia Teixeira Postigo</h1>
+<div class="bg"></div>
 
-<p>Designer | Motion Design | Visual Creator</p>
+<div class="hero">
+
+<h1>
+Maria Julia <span>Teixeira</span> Postigo
+</h1>
+
+<p>
+Designer focused on visual identity, motion graphics,
+image editing and creative digital experiences.
+Modern visuals with cinematic aesthetics and strong visual communication.
+</p>
+
+<div class="btns">
+
+<button class="btn red" onclick="go('designs')">
+View Projects
+</button>
+
+<button class="btn dark" onclick="go('videos')">
+Watch Videos
+</button>
+
+</div>
+
+</div>
 
 </header>
 
-<section id="about">
+<!-- ABOUT -->
 
-<h2 class="titulo">Introduction</h2>
+<section id="about" class="fade">
 
-<p class="sobre">
+<h2 class="title">Introduction</h2>
+
+<div class="about">
+
+<p>
 
 Hello, my name is Maria Julia Teixeira Postigo.
 
-I am passionate about visual design, digital artwork creation and video editing.  
-I work with visual identity, image editing and motion design.
+I work with digital design, visual identity,
+motion graphics and creative editing projects.
 
-In this portfolio you can explore some of my creative projects.
+This portfolio was developed to showcase modern visual projects,
+advertising compositions and cinematic editing focused on impact,
+aesthetics and engagement.
 
 </p>
 
+</div>
+
 </section>
 
-<section id="designs">
+<!-- DESIGNS -->
 
-<h2 class="titulo">My Designs</h2>
+<section id="designs" class="fade">
+
+<h2 class="title">Featured Designs</h2>
 
 <div class="grid">
 
 <div class="card">
+
 <img src="https://i.ibb.co/wFw7cG4p/Logo-moderno-em-vermelho-e-preto-no-bg-2.png">
-<button onclick="toggle(this)">Details</button>
-<div class="desc">
-Logo created using a minimalist concept. Minimalism increases brand visibility.
+
+<div class="content">
+
+<h3>Modern Logo</h3>
+
+<p>
+Minimalist visual identity focused on modern branding and strong visual presence.
+</p>
+
 </div>
+
 </div>
 
 <div class="card">
+
 <img src="https://i.ibb.co/BKLqCxLX/shopping-3.png">
-<button onclick="toggle(this)">Details</button>
-<div class="desc">
-Graphic composition project focused on visual communication.
+
+<div class="content">
+
+<h3>Graphic Composition</h3>
+
+<p>
+Creative visual composition project designed for impactful communication.
+</p>
+
 </div>
+
 </div>
 
 <div class="card">
+
 <img src="https://i.ibb.co/zV4njxfh/imagem-melhorada-2x-1-1-2.jpg">
-<button onclick="toggle(this)">Details</button>
-<div class="desc">
-Design project developed for a campaign involving Cafu in partnership with Bracol.
+
+<div class="content">
+
+<h3>Advertising Artwork</h3>
+
+<p>
+Campaign developed involving Cafu in partnership with Bracol.
+</p>
+
 </div>
+
 </div>
 
 <div class="card">
+
 <img src="https://i.ibb.co/RG5tb5D3/Botas-t-ticas-em-trilha-rochosa-1-1.png">
-<button onclick="toggle(this)">Details</button>
-<div class="desc">
-Artwork focused on realism and advertising composition.
+
+<div class="content">
+
+<h3>Realistic Design</h3>
+
+<p>
+Advertising artwork focused on realism and cinematic composition.
+</p>
+
 </div>
+
 </div>
 
 </div>
 
 </section>
 
-<section>
+<!-- SOCIAL -->
 
-<h2 class="titulo">Social Project</h2>
+<section class="fade">
 
-<div class="card grande">
+<h2 class="title">Social Project</h2>
+
+<div class="card">
 
 <img src="https://i.ibb.co/q3r5TXCf/Trabalho-heroico-em-guas-devastadoras-3-1.png">
 
-<button onclick="toggle(this)">Details</button>
+<div class="content">
 
-<div class="desc">
+<h3>Flood Awareness Campaign</h3>
 
-Artwork created for a campaign related to the floods in Minas Gerais (Brazil).  
-The goal was to communicate the seriousness of the tragedy and encourage solidarity with the victims.
+<p>
+Artwork created for a campaign related to floods in Minas Gerais, Brazil,
+focused on solidarity and emotional impact.
+</p>
 
 </div>
 
@@ -305,55 +525,55 @@ The goal was to communicate the seriousness of the tragedy and encourage solidar
 
 </section>
 
-<section id="videos">
+<!-- VIDEOS -->
 
-<h2 class="titulo">Produced Videos</h2>
+<section id="videos" class="fade">
 
-<h3 style="text-align:center;margin-top:30px">
-NOTE: Click to watch the videos on YouTube.
-</h3>
+<h2 class="title">Produced Videos</h2>
 
 <div class="grid">
 
-<div class="video-container">
-<iframe src="https://www.youtube.com/embed/1z1zT91Q0nM"></iframe>
+<div class="video-wrapper">
+<iframe src="https://www.youtube.com/embed/QbPiO0jECOo" allowfullscreen></iframe>
 </div>
 
-<div class="video-container">
-<iframe src="https://www.youtube.com/embed/bBkmsVvnvjM"></iframe>
+<div class="video-wrapper">
+<iframe src="https://www.youtube.com/embed/1z1zT91Q0nM" allowfullscreen></iframe>
 </div>
 
-<div class="video-container">
-<iframe src="https://www.youtube.com/embed/_8gKmwlFKsM"></iframe>
+<div class="video-wrapper">
+<iframe src="https://www.youtube.com/embed/bBkmsVvnvjM" allowfullscreen></iframe>
+</div>
+
+<div class="video-wrapper">
+<iframe src="https://www.youtube.com/embed/_8gKmwlFKsM" allowfullscreen></iframe>
 </div>
 
 </div>
 
 </section>
 
-<section id="softwares">
+<!-- SOFTWARES -->
 
-<h2 class="titulo">Software I Use</h2>
+<section id="softwares" class="fade">
 
-<h3 style="text-align:center;margin-top:30px">Design</h3>
+<h2 class="title">Software I Use</h2>
 
 <div class="softwares">
 
 <img src="https://www.vhv.rs/dpng/d/450-4505454_photopea-logo-png-transparent-png.png">
+
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/3840px-Adobe_Photoshop_CC_icon.svg.png">
 
-</div>
-
-<h3 style="text-align:center;margin-top:40px">Editing & Motion</h3>
-
-<div class="softwares">
-
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Adobe_After_Effects_CC_icon.svg/3840px-Adobe_After_Effects_CC_icon.svg.png">
+
 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv1UWz7b9N0-d8ePRVXwQ8Fj7mmjcLbhswHQ&s">
 
 </div>
 
 </section>
+
+<!-- FOOTER -->
 
 <footer>
 
@@ -363,14 +583,29 @@ NOTE: Click to watch the videos on YouTube.
 
 <script>
 
-function scrollToSection(id){
-document.getElementById(id).scrollIntoView({behavior:"smooth"});
+function go(id){
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+});
 }
 
-function toggle(btn){
-let desc = btn.nextElementSibling;
-desc.style.display = desc.style.display === "block" ? "none" : "block";
+/* SCROLL ANIMATION */
+
+const fades = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll',()=>{
+
+fades.forEach(el=>{
+
+const top = el.getBoundingClientRect().top;
+
+if(top < window.innerHeight - 100){
+el.classList.add('show');
 }
+
+});
+
+});
 
 </script>
 
